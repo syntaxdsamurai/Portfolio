@@ -1,0 +1,125 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@font-face {
+  font-family: 'BebasNeue';
+  src: url('/fonts/BebasNeue-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@layer base {
+  :root {
+    /* 🏎️ SUZUKA WHITE LIGHT MODE (RB16B Tribute) */
+    --background: 0 0% 98%;       /* Championship White */
+    --foreground: 222 47% 11%;    /* Deep Oracle Navy */
+
+    --primary: 354 100% 46%;       /* Honda Racing Red */
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 47 100% 50%;      /* Bull Logo Yellow */
+    --secondary-foreground: 222 47% 11%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 222 47% 11%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 47% 11%;
+
+    --muted: 220 14% 96%;
+    --muted-foreground: 220 10% 45%;
+    --accent: 220 14% 92%;
+    --accent-foreground: 354 100% 46%;
+
+    --border: 220 13% 90%;
+    --input: 220 13% 90%;
+    --ring: 354 100% 46%;
+    --radius: 0.75rem;
+  }
+
+  .dark {
+    /* 🏎️ MIDNIGHT RACING DARK MODE (Oracle Red Bull Navy) */
+    --background: 222 47% 6%;      /* Deepest Racing Navy */
+    --foreground: 0 0% 98%;        /* White text */
+
+    /* 🚀 RED: Bumped lightness from 55% to 60% for "neon" racing feel */
+    --primary: 354 100% 60%;
+    --primary-foreground: 0 0% 100%;
+
+    /* 🚀 YELLOW: Hard-coded Red Bull Yellow for Dark Mode visibility */
+    --secondary: 48 100% 55%;
+    --secondary-foreground: 222 47% 6%;
+
+    /* Elevation: Satin Carbon Fiber finish */
+    --card: 222 47% 10%;
+    --card-foreground: 0 0% 98%;
+
+    --popover: 222 47% 8%;
+    --popover-foreground: 0 0% 98%;
+
+    --muted: 222 47% 15%;
+    --muted-foreground: 215 20% 65%;
+
+    /* 🚀 ACCENT: Using that bright yellow for maximum visibility */
+    --accent: 48 100% 55%;
+    --accent-foreground: 222 47% 6%;
+
+    --border: 222 30% 25%;         /* Made borders slightly brighter to see the navy depth */
+    --input: 222 30% 18%;
+    --ring: 48 100% 55%;           /* Interactive ring glows bright yellow */
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground transition-colors duration-500 antialiased;
+    /* 🏁 Racing Schematic Grid: Primary Red dots */
+    background-image: radial-gradient(circle at 1px 1px, hsl(var(--primary)/0.08) 1px, transparent 0);
+    background-size: 40px 40px;
+  }
+}
+
+@layer utilities {
+  .stroke-text {
+    -webkit-text-stroke: 1px currentColor;
+  }
+
+  /* 🚀 DUAL GLOW: Mixes Red and Yellow for a high-energy look */
+  .accent-glow {
+    filter: drop-shadow(0 0 10px hsl(var(--primary) / 0.3)) drop-shadow(0 0 5px hsl(var(--secondary) / 0.2));
+  }
+
+  .glass-morph {
+    @apply backdrop-blur-xl border border-white/10;
+    background: linear-gradient(
+            135deg,
+            rgba(255, 255, 255, 0.1) 0%,
+            rgba(255, 255, 255, 0.02) 100%
+    );
+  }
+
+  /* Text Stroke for High-Impact Typography */
+  .text-stroke-dark {
+    -webkit-text-stroke: 1px rgba(0, 0, 0, 0.5);
+  }
+
+  .text-stroke-light {
+    -webkit-text-stroke: 1px rgba(255, 255, 255, 0.5);
+  }
+}
+
+/* 🚀 RACING TELEMETRY ANIMATION */
+@keyframes data-flow {
+  0% { stroke-dashoffset: 24; }
+  100% { stroke-dashoffset: 0; }
+}
+
+.animate-data {
+  stroke-dasharray: 6, 6;
+  animation: data-flow 0.8s linear infinite;
+}
