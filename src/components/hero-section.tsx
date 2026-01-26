@@ -154,7 +154,7 @@ export function HeroSection() {
                     </div>
 
                     <div className="w-full flex justify-center pb-4">
-                        <span className="text-[110px] font-bold text-foreground/[0.03] select-none leading-none tracking-tighter italic">25</span>
+                        <span className="text-[110px] font-bold text-foreground/[0.03] select-none leading-none tracking-tighter italic">26</span>
                     </div>
                 </motion.div>
 
